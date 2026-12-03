@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Pre-installation check sheet – Iron & Fire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root {
+--ink: #1F1E1C; --paper: #FFFFFF; --wash: #F2F3F1; --line: #D8DAD6; --muted: #5C605D;
+--iron: #34505E; --iron-wash: #E8EEF1; --ok: #2E7D4F; --bad: #B42318;
+--sans: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+--serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+color-scheme: light; box-sizing: border-box;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) { --ink: #ECECE8; --paper: #161716; --wash: #1D1F1E; --line: #343735; --muted: #A2A6A3; --iron: #8FB3C4; --iron-wash: #1E2A30; --ok: #6FBF8F; --bad: #F97066; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --ink: #ECECE8; --paper: #161716; --wash: #1D1F1E; --line: #343735; --muted: #A2A6A3; --iron: #8FB3C4; --iron-wash: #1E2A30; --ok: #6FBF8F; --bad: #F97066; color-scheme: dark; }
+*, *::before, *::after { box-sizing: inherit; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; padding-bottom: env(safe-area-inset-bottom, 0px); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--iron); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.bar { padding: calc(18px + env(safe-area-inset-top, 0px)) 16px 16px; border-bottom: 1px solid var(--line); }
+.bar-in { max-width: 720px; margin: 0 auto; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.mark { font-family: var(--serif); font-weight: 600; font-size: 22px; letter-spacing: .02em; }
+.bar .title { color: var(--muted); font-size: 15px; }
+main { max-width: 720px; margin: 0 auto; padding: 28px 16px 72px; }
+h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(26px, 6vw, 32px); line-height: 1.2; margin: 0 0 6px; }
+h2 { font-family: var(--serif); font-weight: 600; font-size: 21px; margin: 0 0 12px; }
+.for { color: var(--muted); margin: 0 0 22px; }
+.for strong { color: var(--ink); }
+.intro { background: var(--wash); border-radius: 10px; padding: 16px 18px; margin: 0 0 30px; font-size: 15px; }
+.intro p { margin: 0 0 10px; }
+.intro p:last-child { margin-bottom: 0; }
+.sec { border-top: 1px solid var(--line); padding: 24px 0 8px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.f { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.f.wide { grid-column: 1 / -1; }
+.fl { font-size: 14px; font-weight: 600; }
+.fh { font-size: 13px; color: var(--muted); }
+input, textarea { width: 100%; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-height: 44px; font-size: 16px; }
+textarea { resize: vertical; line-height: 1.5; }
+input:hover, textarea:hover { border-color: var(--muted); }
+.bad input, .bad textarea, input.bad, textarea.bad { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+.lead { color: var(--muted); font-size: 15px; margin: -4px 0 16px; }
+.qs { display: grid; gap: 12px; }
+.q { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 0; min-width: 0; }
+.q.bad { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+.q legend { float: left; width: 100%; padding: 0; display: flex; gap: 12px; align-items: flex-start; }
+.q legend + * { clear: both; }
+.qn { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 14px; display: grid; place-items: center; }
+.qt { font-size: 15px; min-width: 0; }
+.yn { display: flex; gap: 10px; padding-top: 12px; margin-left: 40px; }
+.yn label { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 8px 18px; font-weight: 700; cursor: pointer; min-height: 44px; }
+.yn input { width: 18px; height: 18px; min-height: 0; margin: 0; accent-color: var(--ink); }
+.yn label:has(input:checked) { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.yn label:has(input:checked) input { accent-color: var(--paper); }
+.upl { display: inline-flex; align-items: center; gap: 8px; border: 1px dashed var(--muted); border-radius: 10px; padding: 12px 18px; font-weight: 600; cursor: pointer; min-height: 48px; }
+.upl:hover { background: var(--wash); }
+.upl input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.upl:focus-within { outline: 2px solid var(--iron); outline-offset: 2px; }
+.files { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+.files li { display: flex; align-items: baseline; gap: 10px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 14px; }
+.files .nm { min-width: 0; overflow-wrap: anywhere; }
+.files .sz { color: var(--muted); white-space: nowrap; }
+.files .st { color: var(--ok); white-space: nowrap; font-weight: 600; }
+.files button { margin-left: auto; background: none; border: 0; padding: 0; color: var(--iron); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
+.note { font-size: 14px; color: var(--bad); margin: 10px 0 0; }
+.send { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 22px; }
+.btn { background: var(--ink); color: var(--paper); border: 0; border-radius: 10px; padding: 14px 22px; font-weight: 700; cursor: pointer; min-height: 48px; font-size: 16px; }
+.btn[disabled] { opacity: .6; cursor: progress; }
+.errors { color: var(--bad); font-size: 15px; margin: 14px 0 0; }
+.foot { color: var(--muted); font-size: 14px; margin-top: 34px; }
+.foot a, .msg a { color: var(--iron); }
+.msg p { margin: 0 0 12px; }
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in"><span class="mark">Iron &amp; Fire</span><span class="title">Pre-installation check sheet</span></div></header>
+<main>
+<section id="loading" class="msg"><p>Loading your check sheet…</p></section>
+
+<section id="bad" class="msg" hidden>
+<h1>This link isn’t working</h1>
+<p id="badWhy">Please check you’ve used the full link from our email.</p>
+<p>If it still doesn’t work, call us on <a href="tel:01743830000">01743 830000</a> or email <a href="mailto:beans@ironandfire.co.uk">beans@ironandfire.co.uk</a>.</p>
+</section>
+
+<section id="already" class="msg" hidden>
+<h1>We’ve got your check sheet</h1>
+<p>Thank you. If anything has changed, call us on <a href="tel:01743830000">01743 830000</a> or email <a href="mailto:beans@ironandfire.co.uk">beans@ironandfire.co.uk</a>.</p>
+</section>
+
+<section id="done" class="msg" hidden>
+<h1>Thank you, we’ve got it</h1>
+<p id="doneMsg"></p>
+<p>Any questions, call us on <a href="tel:01743830000">01743 830000</a> or email <a href="mailto:beans@ironandfire.co.uk">beans@ironandfire.co.uk</a>.</p>
+</section>
+
+<form id="form" novalidate hidden>
+<h1>Pre-installation check sheet</h1>
+<p class="for">For <strong id="biz"></strong></p>
+<div class="intro">
+<p>This form is to be completed in full and returned to Iron &amp; Fire a minimum of 48 hours prior to installation. Your installation cannot be confirmed until the completed check sheet is received.</p>
+<p>If our engineer attends your site and the below services are found to be incomplete or incorrect, we may not be able to progress your installation and you will be liable to cover the cost of the site visit at a charge of £250.00 + VAT.</p>
+<p>We request a walk through video covering the access to the building through to where the equipment will be set up. If you cannot provide this, you can request a site visit, chargeable at £50 + VAT.</p>
+</div>
+
+<div class="sec">
+<h2>Your details</h2>
+<div class="grid">
+<label class="f" data-k="site_name"><span class="fl">Site name</span><input name="site_name" autocomplete="organization"></label>
+<label class="f" data-k="contact_name"><span class="fl">Contact name</span><input name="contact_name" autocomplete="name"></label>
+<label class="f wide" data-k="site_address"><span class="fl">Site address</span><textarea name="site_address" rows="3" autocomplete="street-address"></textarea></label>
+<label class="f wide" data-k="billing_contact"><span class="fl">Billing contact details</span><textarea name="billing_contact" rows="2"></textarea></label>
+<label class="f" data-k="phone"><span class="fl">Site tel. no.</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+<label class="f" data-k="email"><span class="fl">Site email address</span><input name="email" type="email" autocomplete="email" inputmode="email"></label>
+<label class="f" data-k="install_date"><span class="fl">Proposed installation date</span><input name="install_date" type="date"><span class="fh">Please leave blank if unknown</span></label>
+</div>
+</div>
+
+<div class="sec">
+<h2>Services in place</h2>
+<p class="lead">Please indicate YES or NO to confirm the following services are in place.</p>
+<div class="qs" id="qs"></div>
+</div>
+
+<div class="sec">
+<h2>Photos and video</h2>
+<p class="lead">Add photos or a video showing the power supply, water supply and waste your machine will connect to, and the walk through video. Up to 50 MB per file.</p>
+<label class="upl"><input type="file" id="pick" accept="image/*,video/*" multiple>Add photos or video</label>
+<ul class="files" id="files"></ul>
+<p class="note" id="fileNote" hidden></p>
+</div>
+
+<div class="send">
+<label class="f" data-k="print_name" style="max-width: 420px"><span class="fl">Print name</span><input name="print_name" autocomplete="name"><span class="fh">Typing your name here signs this check sheet.</span></label>
+<p class="lead" style="margin-top: 18px">If you have any queries regarding any of the above requirements, please refer to your Installation Guide.</p>
+<button class="btn" type="submit" id="go">Send check sheet</button>
+<p class="errors" id="err" role="alert" hidden></p>
+</div>
+</form>
+
+<p class="foot">Tel: <a href="tel:01743830000">01743 830000</a> · Email: <a href="mailto:beans@ironandfire.co.uk">beans@ironandfire.co.uk</a></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js"></script>
+<script>
+(function () {
+var SB_URL = "https://arvvlnrtturgdfscowby.supabase.co";
+var SB_KEY = "sb_publishable_Vtt3e-wdIYZkGvcWuAYiLg_IM8eF-nT";
+var HOOK = "https://hook.eu1.make.com/nf82u83wrqsx7dhk4hjvhfxcuid943ei";
+var BUCKET = "preinstall-uploads";
+var MAX_BYTES = 50 * 1024 * 1024;
+var QUESTIONS = [
+"¾\" BSP washing machine valve for mains cold water feed directly beneath coffee machine (within 1 metre from hole in counter top).",
+"1.5\" (minimum diameter) stand pipe for waste. This MUST be plumbed in to mains water OR have a jerry can of at least 10 litre capacity.",
+"Power connection for coffee machine within 1 metre and with easy access to power point. NB: Please confirm power supply to ensure it is correct for your machine.",
+"Grinder - 13 amp socket to be on same side as grinder. We usually recommend the right-hand side of your coffee machine for efficient workflow.",
+"Hole drilled through counter-top: minimum 2.5\" (63mm) to take water and waste hoses.",
+"Photo/ video confirmation provided, showing the power supply, water supply and waste which your machine will be connected to."
+];
+var REQUIRED = { site_name: "Site name", contact_name: "Contact name", site_address: "Site address", billing_contact: "Billing contact details", phone: "Site tel. no.", email: "Site email address", print_name: "Print name" };
+var TYPES = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", heic: "image/heic", heif: "image/heif", webp: "image/webp", mp4: "video/mp4", m4v: "video/mp4", mov: "video/quicktime", webm: "video/webm", "3gp": "video/3gpp" };
+var ALLOWED = ["image/jpeg", "image/png", "image/heic", "image/heif", "image/webp", "video/mp4", "video/quicktime", "video/webm", "video/3gpp"];
+
+var $ = function (id) { return document.getElementById(id); };
+var form = $("form"), files = [];
+var token = (location.hash || "").replace(/^#/, "").trim().toLowerCase();
+var sb = window.supabase && window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: "preinstall" } });
+
+function show(id) { ["loading", "bad", "already", "done", "form"].forEach(function (x) { $(x).hidden = x !== id; }); window.scrollTo(0, 0); }
+function el(tag, attrs, text) { var n = document.createElement(tag); Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); }); if (text != null) n.textContent = text; return n; }
+function size(b) { return b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB"; }
+function typeOf(f) { var t = (f.type || "").toLowerCase(); if (ALLOWED.indexOf(t) >= 0) return t; return TYPES[(f.name.split(".").pop() || "").toLowerCase()] || null; }
+
+// Questions
+QUESTIONS.forEach(function (text, i) {
+var n = i + 1, fs = el("fieldset", { class: "q", id: "q" + n });
+var lg = el("legend"); lg.appendChild(el("span", { class: "qn", "aria-hidden": "true" }, String(n))); lg.appendChild(el("span", { class: "qt" }, text));
+fs.appendChild(lg);
+var yn = el("div", { class: "yn" });
+[["yes", "YES"], ["no", "NO"]].forEach(function (o) { var l = el("label"), r = el("input", { type: "radio", name: "q" + n, value: o[0] }); l.appendChild(r); l.appendChild(document.createTextNode(o[1])); yn.appendChild(l); });
+fs.appendChild(yn);
+$("qs").appendChild(fs);
+});
+
+// Files
+function drawFiles() {
+var ul = $("files"); ul.textContent = "";
+files.forEach(function (x, i) {
+var li = el("li"); li.appendChild(el("span", { class: "nm" }, x.file.name)); li.appendChild(el("span", { class: "sz" }, size(x.file.size)));
+if (x.url) li.appendChild(el("span", { class: "st" }, "Uploaded"));
+var rm = el("button", { type: "button" }, "Remove"); rm.addEventListener("click", function () { files.splice(i, 1); drawFiles(); }); li.appendChild(rm);
+ul.appendChild(li);
+});
+}
+$("pick").addEventListener("change", function (e) {
+var skipped = [];
+Array.prototype.forEach.call(e.target.files || [], function (f) {
+if (!typeOf(f)) skipped.push(f.name + " isn’t a photo or video we can take (use JPG, PNG, HEIC, MP4 or MOV)");
+else if (f.size > MAX_BYTES) skipped.push(f.name + " is " + size(f.size) + ", over the 50 MB limit. Please send a shorter clip");
+else files.push({ file: f, url: null, path: null });
+});
+e.target.value = "";
+$("fileNote").textContent = skipped.join(". ") + (skipped.length ? "." : "");
+$("fileNote").hidden = !skipped.length;
+drawFiles();
+});
+
+// Clear the red outline once something is filled in
+form.addEventListener("input", function (e) { var f = e.target.closest(".f, .q"); if (f) f.classList.remove("bad"); });
+form.addEventListener("change", function (e) { var f = e.target.closest(".f, .q"); if (f) f.classList.remove("bad"); });
+
+function read() {
+var d = {}; Object.keys(REQUIRED).concat(["install_date"]).forEach(function (k) { d[k] = (form.elements[k].value || "").trim(); });
+var a = {}; QUESTIONS.forEach(function (q, i) { var c = form.querySelector('input[name="q' + (i + 1) + '"]:checked'); if (c) a["q" + (i + 1)] = c.value; });
+return { details: d, answers: a };
+}
+function problems(v) {
+var miss = [], first = null;
+form.querySelectorAll(".bad").forEach(function (n) { n.classList.remove("bad"); });
+Object.keys(REQUIRED).forEach(function (k) {
+var bad = !v.details[k] || (k === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.details[k])) || (k === "phone" && v.details[k].replace(/\D/g, "").length < 7);
+if (bad) { var f = form.querySelector('[data-k="' + k + '"]'); f.classList.add("bad"); miss.push(REQUIRED[k]); first = first || f.querySelector("input, textarea"); }
+});
+var unanswered = [];
+QUESTIONS.forEach(function (q, i) { if (!v.answers["q" + (i + 1)]) { var fs = $("q" + (i + 1)); fs.classList.add("bad"); unanswered.push(i + 1); first = first || fs.querySelector("input"); } });
+var out = [];
+if (miss.length) out.push("Please fill in: " + miss.join(", ") + ".");
+if (unanswered.length) out.push("Please answer YES or NO for " + (unanswered.length === 1 ? "question " : "questions ") + unanswered.join(", ") + ".");
+return { text: out.join(" "), first: first };
+}
+
+async function uploadAll(btn) {
+for (var i = 0; i < files.length; i++) {
+var x = files[i];
+if (x.url) continue;
+btn.textContent = "Uploading " + (i + 1) + " of " + files.length + "…";
+var safe = x.file.name.replace(/[^A-Za-z0-9._-]+/g, "-").replace(/^-+/, "").slice(-80) || "file";
+var path = token + "/" + Date.now() + "-" + (i + 1) + "-" + safe;
+var up = await sb.storage.from(BUCKET).upload(path, x.file, { contentType: typeOf(x.file), upsert: false });
+if (up.error) throw new Error(x.file.name + " didn’t upload (" + up.error.message + ")");
+x.path = path; x.url = sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+drawFiles();
+}
+}
+
+async function tellUs() {
+for (var tries = 0; tries < 2; tries++) {
+try { var r = await fetch(HOOK, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: token }) }); if (r.ok) return; } catch (e) {}
+}
+}
+
+form.addEventListener("submit", async function (e) {
+e.preventDefault();
+var err = $("err"), btn = $("go");
+err.hidden = true;
+var v = read(), p = problems(v);
+if (p.text) { err.textContent = p.text; err.hidden = false; if (p.first) p.first.focus(); return; }
+btn.disabled = true;
+try {
+await uploadAll(btn);
+btn.textContent = "Sending…";
+var list = files.map(function (x) { return { name: x.file.name, url: x.url, type: typeOf(x.file), size: x.file.size }; });
+var r = await sb.rpc("preinstall_submit", { p_token: token, p_details: v.details, p_answers: v.answers, p_files: list });
+if (r.error) throw new Error(r.error.message);
+if (r.data !== true) { show("already"); return; }
+await tellUs();
+var no = QUESTIONS.map(function (q, i) { return v.answers["q" + (i + 1)] === "no" ? i + 1 : 0; }).filter(Boolean);
+$("doneMsg").textContent = no.length
+? "You answered NO to " + (no.length === 1 ? "question " : "questions ") + no.join(", ") + ". We’ll email you what’s needed before we can confirm your installation."
+: "We’ll be in touch about your installation.";
+show("done");
+} catch (ex) {
+err.textContent = "Your check sheet didn’t send: " + ex.message + ". Please try again. If it keeps happening, call us on 01743 830000.";
+err.hidden = false;
+} finally {
+btn.disabled = false; btn.textContent = "Send check sheet";
+}
+});
+
+// Start
+(async function () {
+if (!/^[0-9a-f]{48}$/.test(token)) { show("bad"); return; }
+if (!sb) { $("badWhy").textContent = "The page didn’t load properly. Please refresh it."; show("bad"); return; }
+var r = await sb.rpc("preinstall_get", { p_token: token });
+if (r.error) { $("badWhy").textContent = "We couldn’t load your check sheet. Please check your connection and refresh the page."; show("bad"); return; }
+var row = (r.data || [])[0];
+if (!row) { show("bad"); return; }
+if (row.submitted) { show("already"); return; }
+$("biz").textContent = row.business_name || "your site";
+form.elements.site_name.value = row.business_name || "";
+show("form");
+})();
+})();
+</script>
+</body>
+</html>
