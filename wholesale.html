@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>New wholesale partner form – Iron & Fire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root {
+--ink: #1F1E1C; --paper: #FFFFFF; --wash: #F2F3F1; --line: #D8DAD6; --muted: #5C605D;
+--iron: #34505E; --iron-wash: #E8EEF1; --ok: #2E7D4F; --bad: #B42318;
+--sans: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+--serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+color-scheme: light; box-sizing: border-box;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) { --ink: #ECECE8; --paper: #161716; --wash: #1D1F1E; --line: #343735; --muted: #A2A6A3; --iron: #8FB3C4; --iron-wash: #1E2A30; --ok: #6FBF8F; --bad: #F97066; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --ink: #ECECE8; --paper: #161716; --wash: #1D1F1E; --line: #343735; --muted: #A2A6A3; --iron: #8FB3C4; --iron-wash: #1E2A30; --ok: #6FBF8F; --bad: #F97066; color-scheme: dark; }
+*, *::before, *::after { box-sizing: inherit; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; padding-bottom: env(safe-area-inset-bottom, 0px); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--iron); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.bar { padding: calc(18px + env(safe-area-inset-top, 0px)) 16px 16px; border-bottom: 1px solid var(--line); }
+.bar-in { max-width: 720px; margin: 0 auto; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.mark { font-family: var(--serif); font-weight: 600; font-size: 22px; letter-spacing: .02em; }
+.bar .title { color: var(--muted); font-size: 15px; }
+main { max-width: 720px; margin: 0 auto; padding: 28px 16px 72px; }
+h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(26px, 6vw, 32px); line-height: 1.2; margin: 0 0 6px; }
+h2 { font-family: var(--serif); font-weight: 600; font-size: 21px; margin: 0 0 12px; }
+.for { color: var(--muted); margin: 0 0 22px; }
+.for strong { color: var(--ink); }
+.intro { background: var(--wash); border-radius: 10px; padding: 16px 18px; margin: 0 0 30px; font-size: 15px; }
+.intro p { margin: 0 0 10px; }
+.intro p:last-child { margin-bottom: 0; }
+.sec { border-top: 1px solid var(--line); padding: 24px 0 8px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.f { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.f.wide { grid-column: 1 / -1; }
+.fl { font-size: 14px; font-weight: 600; }
+.fh { font-size: 13px; color: var(--muted); }
+input, textarea { width: 100%; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-height: 44px; font-size: 16px; }
+textarea { resize: vertical; line-height: 1.5; }
+input:hover, textarea:hover { border-color: var(--muted); }
+.bad input, .bad textarea, input.bad, textarea.bad { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+.lead { color: var(--muted); font-size: 15px; margin: -4px 0 16px; }
+.qs { display: grid; gap: 12px; }
+.q { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 0; min-width: 0; }
+.q.bad { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+.q legend { float: left; width: 100%; padding: 0; display: flex; gap: 12px; align-items: flex-start; }
+.q legend + * { clear: both; }
+.qn { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 14px; display: grid; place-items: center; }
+.qt { font-size: 15px; min-width: 0; }
+.yn { display: flex; gap: 10px; padding-top: 12px; margin-left: 40px; }
+.yn label { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 8px 18px; font-weight: 700; cursor: pointer; min-height: 44px; }
+.yn input { width: 18px; height: 18px; min-height: 0; margin: 0; accent-color: var(--ink); }
+.yn label:has(input:checked) { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.yn label:has(input:checked) input { accent-color: var(--paper); }
+.upl { display: inline-flex; align-items: center; gap: 8px; border: 1px dashed var(--muted); border-radius: 10px; padding: 12px 18px; font-weight: 600; cursor: pointer; min-height: 48px; }
+.upl:hover { background: var(--wash); }
+.upl input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.upl:focus-within { outline: 2px solid var(--iron); outline-offset: 2px; }
+.files { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+.files li { display: flex; align-items: baseline; gap: 10px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 14px; }
+.files .nm { min-width: 0; overflow-wrap: anywhere; }
+.files .sz { color: var(--muted); white-space: nowrap; }
+.files .st { color: var(--ok); white-space: nowrap; font-weight: 600; }
+.files button { margin-left: auto; background: none; border: 0; padding: 0; color: var(--iron); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
+.note { font-size: 14px; color: var(--bad); margin: 10px 0 0; }
+.send { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 22px; }
+.btn { background: var(--ink); color: var(--paper); border: 0; border-radius: 10px; padding: 14px 22px; font-weight: 700; cursor: pointer; min-height: 48px; font-size: 16px; }
+.btn[disabled] { opacity: .6; cursor: progress; }
+.errors { color: var(--bad); font-size: 15px; margin: 14px 0 0; }
+.foot { color: var(--muted); font-size: 14px; margin-top: 34px; }
+.foot a, .msg a { color: var(--iron); }
+.msg p { margin: 0 0 12px; }
+</style>
+<style>
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opts label { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 600; cursor: pointer; min-height: 44px; font-size: 15px; }
+.opts input { width: 18px; height: 18px; min-height: 0; margin: 0; accent-color: var(--ink); }
+.opts label:has(input:checked) { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.opts label:has(input:checked) input { accent-color: var(--paper); }
+.grp { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.grp legend { padding: 0; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
+.grp.bad legend { color: var(--bad); }
+.same { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; cursor: pointer; margin: 4px 0 12px; }
+.same input { width: 20px; height: 20px; min-height: 0; margin: 0; accent-color: var(--ink); }
+.sub { font-family: var(--serif); font-weight: 600; font-size: 17px; margin: 22px 0 10px; }
+.opt { font-weight: 400; color: var(--muted); }
+.stack { display: grid; gap: 14px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.grp.bad .opts label { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in"><span class="mark">Iron &amp; Fire</span><span class="title">New wholesale partner form</span></div></header>
+<main>
+<section id="loading" class="msg"><p>Loading your form…</p></section>
+
+<section id="bad" class="msg" hidden>
+<h1>This link isn’t working</h1>
+<p id="badWhy">Please check you’ve used the full link from our email.</p>
+<p>If it still doesn’t work, call us on <a href="tel:01743830000">01743 830000</a> or email <a href="mailto:beans@ironandfire.co.uk">beans@ironandfire.co.uk</a>.</p>
+</section>
+
+<section id="already" class="msg" hidden>
+<h1>We’ve got your form</h1>
+<p>Thank you. If anything has changed, call us on <a href="tel:01743830000">01743 830000</a> or email <a href="mailto:beans@ironandfire.co.uk">beans@ironandfire.co.uk</a>.</p>
+</section>
+
+<section id="done" class="msg" hidden>
+<h1>Thank you, we’ve got it</h1>
+<p>We’ll use these details to set up your wholesale account.</p>
+<p>Any questions, call us on <a href="tel:01743830000">01743 830000</a> or email <a href="mailto:beans@ironandfire.co.uk">beans@ironandfire.co.uk</a>.</p>
+</section>
+
+<form id="form" novalidate hidden>
+<h1>New wholesale partner form</h1>
+<p class="for">For <strong id="biz"></strong></p>
+<div class="intro">
+<p>Please complete this form so we can create your wholesale account and confirm the correct ordering, invoicing and delivery details. Requested credit terms are subject to approval.</p>
+<p>Boxes marked <span class="opt">(optional)</span> can be left blank. Everything else is needed.</p>
+</div>
+
+<div class="sec">
+<h2>Business details</h2>
+<div class="grid">
+<label class="f wide" data-k="legal_name"><span class="fl">Legal business name</span><input name="legal_name" data-req autocomplete="organization"></label>
+<label class="f wide"><span class="fl">Trading name if different <span class="opt">(optional)</span></span><input name="trading_name"></label>
+<label class="f"><span class="fl">Company registration number <span class="opt">(optional)</span></span><input name="company_number"></label>
+<label class="f"><span class="fl">VAT number <span class="opt">(optional)</span></span><input name="vat_number"></label>
+<label class="f"><span class="fl">Website <span class="opt">(optional)</span></span><input name="website" inputmode="url"></label>
+<label class="f"><span class="fl">Number of trading sites <span class="opt">(optional)</span></span><input name="sites" inputmode="numeric"></label>
+<fieldset class="grp f wide" data-k="business_type"><legend>Business type</legend><div class="opts" data-radio="business_type" data-opts="Limited company|Sole trader|Partnership|LLP|Charity|Other"></div></fieldset>
+<label class="f wide" data-k="business_type_other" id="otherBox" hidden><span class="fl">What type of business?</span><input name="business_type_other" data-req></label>
+<label class="f wide" data-k="venue_type"><span class="fl">Type of business or venue</span><input name="venue_type" data-req placeholder="e.g. café, restaurant, office"></label>
+</div>
+</div>
+
+<div class="sec">
+<h2>Main contact</h2>
+<div class="grid">
+<label class="f" data-k="contact_name"><span class="fl">Full name</span><input name="contact_name" data-req autocomplete="name"></label>
+<label class="f"><span class="fl">Job title <span class="opt">(optional)</span></span><input name="contact_job" autocomplete="organization-title"></label>
+<label class="f" data-k="contact_phone"><span class="fl">Telephone number</span><input name="contact_phone" data-req type="tel" inputmode="tel" autocomplete="tel"></label>
+<label class="f" data-k="contact_email"><span class="fl">Email address</span><input name="contact_email" data-req type="email" inputmode="email" autocomplete="email"></label>
+</div>
+</div>
+
+<div class="sec">
+<h2>Ordering and accounts contacts</h2>
+<p class="sub">Ordering contact</p>
+<label class="same"><input type="checkbox" name="ordering_same" data-hides="orderingBox" checked>Same as main contact</label>
+<div class="grid" id="orderingBox" hidden>
+<label class="f" data-k="ordering_name"><span class="fl">Ordering contact name</span><input name="ordering_name" data-req></label>
+<label class="f" data-k="ordering_contact"><span class="fl">Ordering email or telephone</span><input name="ordering_contact" data-req></label>
+</div>
+<p class="sub">Accounts contact</p>
+<label class="same"><input type="checkbox" name="accounts_same" data-hides="accountsBox" checked>Same as main contact</label>
+<div class="grid" id="accountsBox" hidden>
+<label class="f" data-k="accounts_name"><span class="fl">Accounts contact name</span><input name="accounts_name" data-req></label>
+<label class="f" data-k="invoice_email"><span class="fl">Invoice email address</span><input name="invoice_email" data-req type="email" inputmode="email"></label>
+<label class="f"><span class="fl">Accounts telephone <span class="opt">(optional)</span></span><input name="accounts_phone" type="tel" inputmode="tel"></label>
+</div>
+<div class="grid" style="margin-top: 14px">
+<fieldset class="grp f wide" data-k="po_required"><legend>Purchase order required?</legend><div class="opts" data-radio="po_required" data-opts="Yes|No"></div></fieldset>
+</div>
+</div>
+
+<div class="sec">
+<h2>Addresses</h2>
+<p class="sub">Registered or principal business address</p>
+<div class="grid">
+<label class="f wide" data-k="business_address"><span class="fl">Address</span><textarea name="business_address" data-req rows="2" autocomplete="street-address"></textarea></label>
+<label class="f" data-k="business_town"><span class="fl">Town or city</span><input name="business_town" data-req autocomplete="address-level2"></label>
+<label class="f"><span class="fl">County <span class="opt">(optional)</span></span><input name="business_county" autocomplete="address-level1"></label>
+<label class="f" data-k="business_postcode"><span class="fl">Postcode</span><input name="business_postcode" data-req autocomplete="postal-code"></label>
+</div>
+<p class="sub">Delivery address</p>
+<label class="same"><input type="checkbox" name="delivery_same" data-hides="deliveryBox" checked>Same as business address</label>
+<div class="grid" id="deliveryBox" hidden>
+<label class="f wide" data-k="delivery_address"><span class="fl">Address</span><textarea name="delivery_address" data-req rows="2"></textarea></label>
+<label class="f" data-k="delivery_town"><span class="fl">Town or city</span><input name="delivery_town" data-req></label>
+<label class="f"><span class="fl">County <span class="opt">(optional)</span></span><input name="delivery_county"></label>
+<label class="f" data-k="delivery_postcode"><span class="fl">Postcode</span><input name="delivery_postcode" data-req></label>
+</div>
+<div class="grid" style="margin-top: 14px">
+<label class="f wide"><span class="fl">Delivery instructions, access restrictions or usual opening hours <span class="opt">(optional)</span></span><textarea name="delivery_instructions" rows="2"></textarea></label>
+</div>
+<p class="sub">Billing address</p>
+<div class="stack">
+<fieldset class="grp" data-k="billing"><legend class="sr">Billing address</legend><div class="opts" data-radio="billing" data-opts="Same as business address|Same as delivery address|Different"></div></fieldset>
+<label class="f wide" data-k="billing_address" id="billingBox" hidden><span class="fl">Billing address including postcode</span><textarea name="billing_address" data-req rows="3"></textarea></label>
+</div>
+</div>
+
+<div class="sec">
+<h2>Account preferences</h2>
+<div class="stack">
+<fieldset class="grp" data-k="payment_method"><legend>Preferred payment method</legend><div class="opts" data-radio="payment_method" data-opts="Proforma or card|Direct Debit|Invoice account"></div><span class="fh">Credit terms are subject to approval.</span></fieldset>
+<label class="f wide"><span class="fl">Additional account or invoicing information <span class="opt">(optional)</span></span><textarea name="additional_info" rows="2"></textarea></label>
+</div>
+</div>
+
+<div class="send">
+<h2>Customer confirmation</h2>
+<p class="lead">I confirm that the information supplied is accurate and that I am authorised to provide it on behalf of the business. I understand that any credit terms are subject to approval by Iron and Fire Ltd.</p>
+<div class="grid">
+<label class="f" data-k="confirm_name"><span class="fl">Name</span><input name="confirm_name" data-req autocomplete="name"><span class="fh">Typing your name here signs this form.</span></label>
+<label class="f" data-k="confirm_position"><span class="fl">Position</span><input name="confirm_position" data-req autocomplete="organization-title"></label>
+</div>
+<p class="lead" style="margin-top: 18px">We use the information supplied to set up and manage the wholesale account. Do not provide a director or proprietor home address unless we request it separately as part of a credit assessment.</p>
+<button class="btn" type="submit" id="go">Send form</button>
+<p class="errors" id="err" role="alert" hidden></p>
+</div>
+</form>
+
+<p class="foot">Iron and Fire Ltd · Tel: <a href="tel:01743830000">01743 830000</a> · Email: <a href="mailto:beans@ironandfire.co.uk">beans@ironandfire.co.uk</a></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js"></script>
+<script>
+(function () {
+var SB_URL = "https://arvvlnrtturgdfscowby.supabase.co";
+var SB_KEY = "sb_publishable_Vtt3e-wdIYZkGvcWuAYiLg_IM8eF-nT";
+var HOOK = "https://hook.eu1.make.com/6lrwgeqcrlmu3eh3d2ytyaknikj13jc2";
+var LABELS = {
+legal_name: "Legal business name", business_type: "Business type", business_type_other: "What type of business", venue_type: "Type of business or venue",
+contact_name: "Main contact name", contact_phone: "Telephone number", contact_email: "Email address",
+ordering_name: "Ordering contact name", ordering_contact: "Ordering email or telephone",
+accounts_name: "Accounts contact name", invoice_email: "Invoice email address", po_required: "Purchase order required",
+business_address: "Business address", business_town: "Town or city", business_postcode: "Postcode",
+delivery_address: "Delivery address", delivery_town: "Delivery town or city", delivery_postcode: "Delivery postcode",
+billing: "Billing address", billing_address: "Billing address", payment_method: "Preferred payment method",
+confirm_name: "Name", confirm_position: "Position"
+};
+var $ = function (id) { return document.getElementById(id); };
+var form = $("form");
+var token = (location.hash || "").replace(/^#/, "").trim().toLowerCase();
+var sb = window.supabase && window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: "wholesale" } });
+
+function show(id) { ["loading", "bad", "already", "done", "form"].forEach(function (x) { $(x).hidden = x !== id; }); window.scrollTo(0, 0); }
+
+// Radio pills
+form.querySelectorAll("[data-radio]").forEach(function (box) {
+var name = box.getAttribute("data-radio");
+box.getAttribute("data-opts").split("|").forEach(function (o) {
+var l = document.createElement("label"), r = document.createElement("input");
+r.type = "radio"; r.name = name; r.value = o; l.appendChild(r); l.appendChild(document.createTextNode(o)); box.appendChild(l);
+});
+});
+
+// Show or hide boxes that depend on an answer
+function sync() {
+form.querySelectorAll("[data-hides]").forEach(function (c) { $(c.getAttribute("data-hides")).hidden = c.checked; });
+var bt = form.querySelector('input[name="business_type"]:checked');
+$("otherBox").hidden = !(bt && bt.value === "Other");
+var bl = form.querySelector('input[name="billing"]:checked');
+$("billingBox").hidden = !(bl && bl.value === "Different");
+}
+form.addEventListener("change", function (e) { sync(); var f = e.target.closest(".f, .grp"); if (f) f.classList.remove("bad"); });
+form.addEventListener("input", function (e) { var f = e.target.closest(".f, .grp"); if (f) f.classList.remove("bad"); });
+
+function visible(el) { for (var n = el; n && n !== form; n = n.parentElement) { if (n.hidden) return false; } return true; }
+
+function read() {
+var a = {};
+Array.prototype.forEach.call(form.elements, function (el) {
+if (!el.name || !visible(el)) return;
+if (el.type === "radio") { if (el.checked) a[el.name] = el.value; }
+else if (el.type === "checkbox") a[el.name] = el.checked ? "yes" : "no";
+else a[el.name] = (el.value || "").trim();
+});
+return a;
+}
+
+function problems(a) {
+var miss = [], first = null;
+form.querySelectorAll(".bad").forEach(function (n) { n.classList.remove("bad"); });
+function flag(k, el) { var box = form.querySelector('[data-k="' + k + '"]'); if (box) box.classList.add("bad"); miss.push(LABELS[k] || k); first = first || el; }
+form.querySelectorAll("[data-req], [data-radio]").forEach(function (el) {
+if (!visible(el)) return;
+if (el.hasAttribute("data-radio")) { var name = el.getAttribute("data-radio"); if (!a[name]) flag(name, el.querySelector("input")); return; }
+var v = a[el.name] || "";
+var bad = !v || (el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) || (el.type === "tel" && v.replace(/\D/g, "").length < 7);
+if (bad) flag(el.name, el);
+});
+return { text: miss.length ? "Please fill in: " + miss.join(", ") + "." : "", first: first };
+}
+
+async function tellUs() {
+for (var tries = 0; tries < 2; tries++) {
+try { var r = await fetch(HOOK, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: token }) }); if (r.ok) return; } catch (e) {}
+}
+}
+
+form.addEventListener("submit", async function (e) {
+e.preventDefault();
+var err = $("err"), btn = $("go");
+err.hidden = true;
+var a = read(), p = problems(a);
+if (p.text) { err.textContent = p.text; err.hidden = false; if (p.first) p.first.focus(); return; }
+btn.disabled = true; btn.textContent = "Sending…";
+try {
+var r = await sb.rpc("wholesale_submit", { p_token: token, p_answers: a });
+if (r.error) throw new Error(r.error.message);
+if (r.data !== true) { show("already"); return; }
+await tellUs();
+show("done");
+} catch (ex) {
+err.textContent = "Your form didn’t send: " + ex.message + " Please try again. If it keeps happening, call us on 01743 830000.";
+err.hidden = false;
+} finally {
+btn.disabled = false; btn.textContent = "Send form";
+}
+});
+
+(async function () {
+sync();
+if (!/^[0-9a-f]{48}$/.test(token)) { show("bad"); return; }
+if (!sb) { $("badWhy").textContent = "The page didn’t load properly. Please refresh it."; show("bad"); return; }
+var r = await sb.rpc("wholesale_get", { p_token: token });
+if (r.error) { $("badWhy").textContent = "We couldn’t load your form. Please check your connection and refresh the page."; show("bad"); return; }
+var row = (r.data || [])[0];
+if (!row) { show("bad"); return; }
+if (row.submitted) { show("already"); return; }
+$("biz").textContent = row.business_name || "your business";
+show("form");
+})();
+})();
+</script>
+</body>
+</html>
