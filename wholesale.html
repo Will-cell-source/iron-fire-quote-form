@@ -95,6 +95,11 @@ input:hover, textarea:hover { border-color: var(--muted); }
 .stack { display: grid; gap: 14px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .grp.bad .opts label { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.btn2 { background: transparent; color: var(--ink); border: 1px solid var(--ink); border-radius: 10px; padding: 13px 20px; font-weight: 700; cursor: pointer; min-height: 48px; font-size: 16px; }
+.btn2[disabled] { opacity: .6; cursor: progress; }
+.saved { color: var(--ok); font-size: 15px; margin: 14px 0 0; }
+.restored { background: var(--iron-wash); border-radius: 10px; padding: 12px 16px; margin: 0 0 22px; font-size: 15px; }
 </style>
 </head>
 <body>
@@ -122,6 +127,7 @@ input:hover, textarea:hover { border-color: var(--muted); }
 <form id="form" novalidate hidden>
 <h1>New wholesale partner form</h1>
 <p class="for">For <strong id="biz"></strong></p>
+<p class="restored" id="restored" role="status" hidden></p>
 <div class="intro">
 <p>Please complete this form so we can create your wholesale account and confirm the correct ordering, invoicing and delivery details. Requested credit terms are subject to approval.</p>
 <p>Boxes marked <span class="opt">(optional)</span> can be left blank. Everything else is needed.</p>
@@ -215,7 +221,11 @@ input:hover, textarea:hover { border-color: var(--muted); }
 <label class="f" data-k="confirm_position"><span class="fl">Position</span><input name="confirm_position" data-req autocomplete="organization-title"></label>
 </div>
 <p class="lead" style="margin-top: 18px">We use the information supplied to set up and manage the wholesale account. Do not provide a director or proprietor home address unless we request it separately as part of a credit assessment.</p>
+<div class="btns">
 <button class="btn" type="submit" id="go">Send form</button>
+<button class="btn2" type="button" id="keep">Save and finish later</button>
+</div>
+<p class="saved" id="saved" role="status" hidden></p>
 <p class="errors" id="err" role="alert" hidden></p>
 </div>
 </form>
@@ -299,13 +309,59 @@ try { var r = await fetch(HOOK, { method: "POST", headers: { "Content-Type": "ap
 }
 }
 
+// Everything typed so far, including boxes that are currently hidden
+function readAll() {
+var a = {};
+Array.prototype.forEach.call(form.elements, function (el) {
+if (!el.name) return;
+if (el.type === "radio") { if (el.checked) a[el.name] = el.value; }
+else if (el.type === "checkbox") a[el.name] = el.checked ? "yes" : "no";
+else a[el.name] = el.value || "";
+});
+return a;
+}
+function busy(on) { $("go").disabled = on; $("keep").disabled = on; if (!on) { $("go").textContent = "Send form"; $("keep").textContent = "Save and finish later"; } }
+function when(ts) { var d = new Date(ts); return isNaN(d) ? "" : d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }) + " at " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }); }
+
+// Save and finish later
+$("keep").addEventListener("click", async function () {
+var err = $("err");
+err.hidden = true; $("saved").hidden = true;
+busy(true); $("keep").textContent = "Saving…";
+try {
+var r = await sb.rpc("wholesale_save_draft", { p_token: token, p_draft: readAll() });
+if (r.error) throw new Error(r.error.message);
+if (r.data !== true) { show("already"); return; }
+$("saved").textContent = "Saved at " + new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) + ". To finish, open the same link from our email again, on this device or another.";
+$("saved").hidden = false;
+} catch (ex) {
+err.textContent = "Your form didn’t save: " + ex.message + " Please try again. If it keeps happening, call us on 01743 830000.";
+err.hidden = false;
+} finally {
+busy(false);
+}
+});
+
+// Put back anything saved earlier
+function restore(d) {
+Object.keys(d || {}).forEach(function (k) {
+var els = form.querySelectorAll('[name="' + k + '"]');
+Array.prototype.forEach.call(els, function (el) {
+if (el.type === "radio") el.checked = el.value === d[k];
+else if (el.type === "checkbox") el.checked = d[k] === "yes";
+else el.value = d[k] == null ? "" : d[k];
+});
+});
+sync();
+}
+
 form.addEventListener("submit", async function (e) {
 e.preventDefault();
 var err = $("err"), btn = $("go");
-err.hidden = true;
+err.hidden = true; $("saved").hidden = true;
 var a = read(), p = problems(a);
 if (p.text) { err.textContent = p.text; err.hidden = false; if (p.first) p.first.focus(); return; }
-btn.disabled = true; btn.textContent = "Sending…";
+busy(true); btn.textContent = "Sending…";
 try {
 var r = await sb.rpc("wholesale_submit", { p_token: token, p_answers: a });
 if (r.error) throw new Error(r.error.message);
@@ -316,7 +372,7 @@ show("done");
 err.textContent = "Your form didn’t send: " + ex.message + " Please try again. If it keeps happening, call us on 01743 830000.";
 err.hidden = false;
 } finally {
-btn.disabled = false; btn.textContent = "Send form";
+busy(false);
 }
 });
 
@@ -330,6 +386,15 @@ var row = (r.data || [])[0];
 if (!row) { show("bad"); return; }
 if (row.submitted) { show("already"); return; }
 $("biz").textContent = row.business_name || "your business";
+try {
+var dr = await sb.rpc("wholesale_get_draft", { p_token: token });
+var saved = !dr.error && (dr.data || [])[0];
+if (saved && saved.draft) {
+restore(saved.draft);
+$("restored").textContent = "We’ve filled in what you saved" + (when(saved.saved_at) ? " on " + when(saved.saved_at) : "") + ". Check it over, add anything missing, then send it.";
+$("restored").hidden = false;
+}
+} catch (e) {}
 show("form");
 })();
 })();

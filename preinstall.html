@@ -78,6 +78,11 @@ input:hover, textarea:hover { border-color: var(--muted); }
 .foot { color: var(--muted); font-size: 14px; margin-top: 34px; }
 .foot a, .msg a { color: var(--iron); }
 .msg p { margin: 0 0 12px; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.btn2 { background: transparent; color: var(--ink); border: 1px solid var(--ink); border-radius: 10px; padding: 13px 20px; font-weight: 700; cursor: pointer; min-height: 48px; font-size: 16px; }
+.btn2[disabled] { opacity: .6; cursor: progress; }
+.saved { color: var(--ok); font-size: 15px; margin: 14px 0 0; }
+.restored { background: var(--iron-wash); border-radius: 10px; padding: 12px 16px; margin: 0 0 22px; font-size: 15px; }
 </style>
 </head>
 <body>
@@ -105,6 +110,7 @@ input:hover, textarea:hover { border-color: var(--muted); }
 <form id="form" novalidate hidden>
 <h1>Pre-installation check sheet</h1>
 <p class="for">For <strong id="biz"></strong></p>
+<p class="restored" id="restored" role="status" hidden></p>
 <div class="intro">
 <p>This form is to be completed in full and returned to Iron &amp; Fire a minimum of 48 hours prior to installation. Your installation cannot be confirmed until the completed check sheet is received.</p>
 <p>If our engineer attends your site and the below services are found to be incomplete or incorrect, we may not be able to progress your installation and you will be liable to cover the cost of the site visit at a charge of £250.00 + VAT.</p>
@@ -141,7 +147,11 @@ input:hover, textarea:hover { border-color: var(--muted); }
 <div class="send">
 <label class="f" data-k="print_name" style="max-width: 420px"><span class="fl">Print name</span><input name="print_name" autocomplete="name"><span class="fh">Typing your name here signs this check sheet.</span></label>
 <p class="lead" style="margin-top: 18px">If you have any queries regarding any of the above requirements, please refer to your Installation Guide.</p>
+<div class="btns">
 <button class="btn" type="submit" id="go">Send check sheet</button>
+<button class="btn2" type="button" id="keep">Save and finish later</button>
+</div>
+<p class="saved" id="saved" role="status" hidden></p>
 <p class="errors" id="err" role="alert" hidden></p>
 </div>
 </form>
@@ -194,7 +204,7 @@ $("qs").appendChild(fs);
 function drawFiles() {
 var ul = $("files"); ul.textContent = "";
 files.forEach(function (x, i) {
-var li = el("li"); li.appendChild(el("span", { class: "nm" }, x.file.name)); li.appendChild(el("span", { class: "sz" }, size(x.file.size)));
+var li = el("li"); li.appendChild(el("span", { class: "nm" }, x.name)); li.appendChild(el("span", { class: "sz" }, size(x.size)));
 if (x.url) li.appendChild(el("span", { class: "st" }, "Uploaded"));
 var rm = el("button", { type: "button" }, "Remove"); rm.addEventListener("click", function () { files.splice(i, 1); drawFiles(); }); li.appendChild(rm);
 ul.appendChild(li);
@@ -205,7 +215,7 @@ var skipped = [];
 Array.prototype.forEach.call(e.target.files || [], function (f) {
 if (!typeOf(f)) skipped.push(f.name + " isn’t a photo or video we can take (use JPG, PNG, HEIC, MP4 or MOV)");
 else if (f.size > MAX_BYTES) skipped.push(f.name + " is " + size(f.size) + ", over the 50 MB limit. Please send a shorter clip");
-else files.push({ file: f, url: null, path: null });
+else files.push({ file: f, name: f.name, size: f.size, type: typeOf(f), url: null, path: null });
 });
 e.target.value = "";
 $("fileNote").textContent = skipped.join(". ") + (skipped.length ? "." : "");
@@ -242,10 +252,10 @@ for (var i = 0; i < files.length; i++) {
 var x = files[i];
 if (x.url) continue;
 btn.textContent = "Uploading " + (i + 1) + " of " + files.length + "…";
-var safe = x.file.name.replace(/[^A-Za-z0-9._-]+/g, "-").replace(/^-+/, "").slice(-80) || "file";
+var safe = x.name.replace(/[^A-Za-z0-9._-]+/g, "-").replace(/^-+/, "").slice(-80) || "file";
 var path = token + "/" + Date.now() + "-" + (i + 1) + "-" + safe;
-var up = await sb.storage.from(BUCKET).upload(path, x.file, { contentType: typeOf(x.file), upsert: false });
-if (up.error) throw new Error(x.file.name + " didn’t upload (" + up.error.message + ")");
+var up = await sb.storage.from(BUCKET).upload(path, x.file, { contentType: x.type, upsert: false });
+if (up.error) throw new Error(x.name + " didn’t upload (" + up.error.message + ")");
 x.path = path; x.url = sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
 drawFiles();
 }
@@ -257,17 +267,43 @@ try { var r = await fetch(HOOK, { method: "POST", headers: { "Content-Type": "ap
 }
 }
 
+function fileList() { return files.filter(function (x) { return x.url; }).map(function (x) { return { name: x.name, url: x.url, type: x.type, size: x.size, path: x.path }; }); }
+function busy(on) { $("go").disabled = on; $("keep").disabled = on; if (!on) { $("go").textContent = "Send check sheet"; $("keep").textContent = "Save and finish later"; } }
+function when(ts) { var d = new Date(ts); return isNaN(d) ? "" : d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }) + " at " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }); }
+
+// Save and finish later
+$("keep").addEventListener("click", async function () {
+var err = $("err"), btn = $("keep");
+err.hidden = true; $("saved").hidden = true;
+busy(true);
+try {
+await uploadAll(btn);
+btn.textContent = "Saving…";
+var v = read();
+var r = await sb.rpc("preinstall_save_draft", { p_token: token, p_draft: { details: v.details, answers: v.answers, files: fileList() } });
+if (r.error) throw new Error(r.error.message);
+if (r.data !== true) { show("already"); return; }
+$("saved").textContent = "Saved at " + new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) + ". To finish, open the same link from our email again, on this device or another.";
+$("saved").hidden = false;
+} catch (ex) {
+err.textContent = "Your check sheet didn’t save: " + ex.message + ". Please try again. If it keeps happening, call us on 01743 830000.";
+err.hidden = false;
+} finally {
+busy(false);
+}
+});
+
 form.addEventListener("submit", async function (e) {
 e.preventDefault();
 var err = $("err"), btn = $("go");
-err.hidden = true;
+err.hidden = true; $("saved").hidden = true;
 var v = read(), p = problems(v);
 if (p.text) { err.textContent = p.text; err.hidden = false; if (p.first) p.first.focus(); return; }
-btn.disabled = true;
+busy(true);
 try {
 await uploadAll(btn);
 btn.textContent = "Sending…";
-var list = files.map(function (x) { return { name: x.file.name, url: x.url, type: typeOf(x.file), size: x.file.size }; });
+var list = files.map(function (x) { return { name: x.name, url: x.url, type: x.type, size: x.size }; });
 var r = await sb.rpc("preinstall_submit", { p_token: token, p_details: v.details, p_answers: v.answers, p_files: list });
 if (r.error) throw new Error(r.error.message);
 if (r.data !== true) { show("already"); return; }
@@ -281,9 +317,18 @@ show("done");
 err.textContent = "Your check sheet didn’t send: " + ex.message + ". Please try again. If it keeps happening, call us on 01743 830000.";
 err.hidden = false;
 } finally {
-btn.disabled = false; btn.textContent = "Send check sheet";
+busy(false);
 }
 });
+
+// Put back anything saved earlier
+function restore(d) {
+var det = d.details || {}, ans = d.answers || {};
+Object.keys(det).forEach(function (k) { var f = form.elements[k]; if (f && det[k] != null) f.value = det[k]; });
+Object.keys(ans).forEach(function (k) { var r = form.querySelector('input[name="' + k + '"][value="' + ans[k] + '"]'); if (r) r.checked = true; });
+(d.files || []).forEach(function (x) { if (x && x.url) files.push({ file: null, name: x.name || "file", size: x.size || 0, type: x.type || null, url: x.url, path: x.path || null }); });
+drawFiles();
+}
 
 // Start
 (async function () {
@@ -296,6 +341,15 @@ if (!row) { show("bad"); return; }
 if (row.submitted) { show("already"); return; }
 $("biz").textContent = row.business_name || "your site";
 form.elements.site_name.value = row.business_name || "";
+try {
+var dr = await sb.rpc("preinstall_get_draft", { p_token: token });
+var saved = !dr.error && (dr.data || [])[0];
+if (saved && saved.draft) {
+restore(saved.draft);
+$("restored").textContent = "We’ve filled in what you saved" + (when(saved.saved_at) ? " on " + when(saved.saved_at) : "") + ". Check it over, add anything missing, then send it.";
+$("restored").hidden = false;
+}
+} catch (e) {}
 show("form");
 })();
 })();
