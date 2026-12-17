@@ -137,14 +137,41 @@ input:hover, textarea:hover { border-color: var(--muted); }
 <h2>Business details</h2>
 <div class="grid">
 <label class="f wide" data-k="legal_name"><span class="fl">Legal business name</span><input name="legal_name" data-req autocomplete="organization"></label>
-<label class="f wide"><span class="fl">Trading name if different <span class="opt">(optional)</span></span><input name="trading_name"></label>
+<label class="f wide" data-k="trading_name"><span class="fl">Trading name</span><input name="trading_name" data-req></label>
 <label class="f"><span class="fl">Company registration number <span class="opt">(optional)</span></span><input name="company_number"></label>
-<label class="f"><span class="fl">VAT number <span class="opt">(optional)</span></span><input name="vat_number"></label>
+<label class="f"><span class="fl">VAT number <span class="opt">(if applicable)</span></span><input name="vat_number"></label>
 <label class="f"><span class="fl">Website <span class="opt">(optional)</span></span><input name="website" inputmode="url"></label>
 <label class="f"><span class="fl">Number of trading sites <span class="opt">(optional)</span></span><input name="sites" inputmode="numeric"></label>
 <fieldset class="grp f wide" data-k="business_type"><legend>Business type</legend><div class="opts" data-radio="business_type" data-opts="Limited company|Sole trader|Partnership|LLP|Charity|Other"></div></fieldset>
 <label class="f wide" data-k="business_type_other" id="otherBox" hidden><span class="fl">What type of business?</span><input name="business_type_other" data-req></label>
 <label class="f wide" data-k="venue_type"><span class="fl">Type of business or venue</span><input name="venue_type" data-req placeholder="e.g. café, restaurant, office"></label>
+</div>
+</div>
+
+<div class="sec">
+<h2>Addresses</h2>
+<p class="sub">Registered or principal business address</p>
+<div class="grid">
+<label class="f wide" data-k="business_address"><span class="fl">Address</span><textarea name="business_address" data-req rows="2" autocomplete="street-address"></textarea></label>
+<label class="f" data-k="business_town"><span class="fl">Town or city</span><input name="business_town" data-req autocomplete="address-level2"></label>
+<label class="f"><span class="fl">County <span class="opt">(optional)</span></span><input name="business_county" autocomplete="address-level1"></label>
+<label class="f" data-k="business_postcode"><span class="fl">Postcode</span><input name="business_postcode" data-req autocomplete="postal-code"></label>
+</div>
+<p class="sub">Site / delivery address</p>
+<label class="same"><input type="checkbox" name="delivery_same" data-hides="deliveryBox" checked>Same as business address</label>
+<div class="grid" id="deliveryBox" hidden>
+<label class="f wide" data-k="delivery_address"><span class="fl">Address</span><textarea name="delivery_address" data-req rows="2"></textarea></label>
+<label class="f" data-k="delivery_town"><span class="fl">Town or city</span><input name="delivery_town" data-req></label>
+<label class="f"><span class="fl">County <span class="opt">(optional)</span></span><input name="delivery_county"></label>
+<label class="f" data-k="delivery_postcode"><span class="fl">Postcode</span><input name="delivery_postcode" data-req></label>
+</div>
+<div class="grid" style="margin-top: 14px">
+<label class="f wide"><span class="fl">Delivery instructions, access restrictions or usual opening hours <span class="opt">(optional)</span></span><textarea name="delivery_instructions" rows="2"></textarea></label>
+</div>
+<p class="sub">Billing address</p>
+<div class="stack">
+<fieldset class="grp" data-k="billing"><legend class="sr">Billing address</legend><div class="opts" data-radio="billing" data-opts="Same as business address|Same as site / delivery address|Different"></div></fieldset>
+<label class="f wide" data-k="billing_address" id="billingBox" hidden><span class="fl">Billing address including postcode</span><textarea name="billing_address" data-req rows="3"></textarea></label>
 </div>
 </div>
 
@@ -175,33 +202,6 @@ input:hover, textarea:hover { border-color: var(--muted); }
 </div>
 <div class="grid" style="margin-top: 14px">
 <fieldset class="grp f wide" data-k="po_required"><legend>Purchase order required?</legend><div class="opts" data-radio="po_required" data-opts="Yes|No"></div></fieldset>
-</div>
-</div>
-
-<div class="sec">
-<h2>Addresses</h2>
-<p class="sub">Registered or principal business address</p>
-<div class="grid">
-<label class="f wide" data-k="business_address"><span class="fl">Address</span><textarea name="business_address" data-req rows="2" autocomplete="street-address"></textarea></label>
-<label class="f" data-k="business_town"><span class="fl">Town or city</span><input name="business_town" data-req autocomplete="address-level2"></label>
-<label class="f"><span class="fl">County <span class="opt">(optional)</span></span><input name="business_county" autocomplete="address-level1"></label>
-<label class="f" data-k="business_postcode"><span class="fl">Postcode</span><input name="business_postcode" data-req autocomplete="postal-code"></label>
-</div>
-<p class="sub">Delivery address</p>
-<label class="same"><input type="checkbox" name="delivery_same" data-hides="deliveryBox" checked>Same as business address</label>
-<div class="grid" id="deliveryBox" hidden>
-<label class="f wide" data-k="delivery_address"><span class="fl">Address</span><textarea name="delivery_address" data-req rows="2"></textarea></label>
-<label class="f" data-k="delivery_town"><span class="fl">Town or city</span><input name="delivery_town" data-req></label>
-<label class="f"><span class="fl">County <span class="opt">(optional)</span></span><input name="delivery_county"></label>
-<label class="f" data-k="delivery_postcode"><span class="fl">Postcode</span><input name="delivery_postcode" data-req></label>
-</div>
-<div class="grid" style="margin-top: 14px">
-<label class="f wide"><span class="fl">Delivery instructions, access restrictions or usual opening hours <span class="opt">(optional)</span></span><textarea name="delivery_instructions" rows="2"></textarea></label>
-</div>
-<p class="sub">Billing address</p>
-<div class="stack">
-<fieldset class="grp" data-k="billing"><legend class="sr">Billing address</legend><div class="opts" data-radio="billing" data-opts="Same as business address|Same as delivery address|Different"></div></fieldset>
-<label class="f wide" data-k="billing_address" id="billingBox" hidden><span class="fl">Billing address including postcode</span><textarea name="billing_address" data-req rows="3"></textarea></label>
 </div>
 </div>
 
@@ -240,12 +240,12 @@ var SB_URL = "https://arvvlnrtturgdfscowby.supabase.co";
 var SB_KEY = "sb_publishable_Vtt3e-wdIYZkGvcWuAYiLg_IM8eF-nT";
 var HOOK = "https://hook.eu1.make.com/6lrwgeqcrlmu3eh3d2ytyaknikj13jc2";
 var LABELS = {
-legal_name: "Legal business name", business_type: "Business type", business_type_other: "What type of business", venue_type: "Type of business or venue",
+legal_name: "Legal business name", trading_name: "Trading name", business_type: "Business type", business_type_other: "What type of business", venue_type: "Type of business or venue",
 contact_name: "Main contact name", contact_phone: "Telephone number", contact_email: "Email address",
 ordering_name: "Ordering contact name", ordering_contact: "Ordering email or telephone",
 accounts_name: "Accounts contact name", invoice_email: "Invoice email address", po_required: "Purchase order required",
 business_address: "Business address", business_town: "Town or city", business_postcode: "Postcode",
-delivery_address: "Delivery address", delivery_town: "Delivery town or city", delivery_postcode: "Delivery postcode",
+delivery_address: "Site / delivery address", delivery_town: "Site / delivery town or city", delivery_postcode: "Site / delivery postcode",
 billing: "Billing address", billing_address: "Billing address", payment_method: "Preferred payment method",
 confirm_name: "Name", confirm_position: "Position"
 };
